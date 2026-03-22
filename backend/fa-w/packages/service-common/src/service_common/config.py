@@ -6,7 +6,7 @@ _settings: Settings | None = None
 
 
 class Settings(BaseSettings):
-    mongodb_url: str = "mongodb://admin:secret@localhost:27017"
+    mongodb_url: str
     database_name: str = "training"
 
     keycloak_url: str = "http://localhost:8180"
