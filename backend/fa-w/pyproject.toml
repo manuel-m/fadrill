@@ -1,0 +1,34 @@
+[project]
+name = "fa-w"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.135.1",
+    "service-common",
+]
+
+[tool.uv.sources]
+service-common = { workspace = true }
+
+[tool.uv.workspace]
+members = [
+    "packages/*",
+    "services/client_service",
+    "services/task_service",
+]
+
+# fix test issues
+# [tool.pytest.ini_options]
+# addopts = "--import-mode=importlib"
+
+[tool.fastapi]
+#entrypoint = "services.client_service.main:app"
+entrypoint = "services.task_service.main:app"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "pytest>=9.0.2",
+]

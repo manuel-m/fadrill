@@ -1,0 +1,13 @@
+[project]
+name = "task-service"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic[email]>=2.12.5",
+    "service-common",
+]
+
+[tool.uv.sources]
+service-common = { workspace = true }

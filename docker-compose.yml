@@ -1,0 +1,39 @@
+
+services:
+
+  dashboard:
+    build:
+      context: ./frontend/apps/dashboard
+    container_name: dashboard
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      task-service:
+        condition: service_healthy
+    networks:
+      - fadrill
+
+  task-service:
+    build:
+      context: ./backend/fa-w
+      dockerfile: services/task_service/Dockerfile
+    container_name: task-service
+    restart: unless-stopped
+    ports:
+      - "8001:8000"
+    environment:
+      APP_MONGODB_URL: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongodb:27017/?authSource=admin
+      APP_DATABASE_NAME: ${MONGO_DB}
+    healthcheck:
+      test: python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - fadrill
+
+networks:
+  fadrill:
+    external: true

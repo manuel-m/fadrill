@@ -1,0 +1,15 @@
+.status {
+  composes: status from "../../../components/table.module.css";
+}
+
+.empty {
+  composes: empty from "../../../components/table.module.css";
+}
+
+.table {
+  composes: table from "../../../components/table.module.css";
+}
+
+.pagination {
+  composes: pagination from "../../../components/table.module.css";
+}
