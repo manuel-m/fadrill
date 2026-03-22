@@ -1,8 +1,10 @@
 import { useState } from "react";
+import type { Role } from "../../../api/generated/types/Role.ts";
+import { roleEnum } from "../../../api/generated/types/Role.ts";
 import styles from "./createUser.module.css";
 
 interface CreateUserProps {
-  onSubmit: (user: { username: string; email: string; profile: { full_name: string } }) => void;
+  onSubmit: (user: { username: string; email: string; role: Role; profile: { full_name: string } }) => void;
   isPending: boolean;
   error: string | null;
 }
@@ -11,6 +13,7 @@ export default function CreateUser({ onSubmit, isPending, error }: CreateUserPro
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
+  const [role, setRole] = useState<Role>(roleEnum.operator);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,6 +24,7 @@ export default function CreateUser({ onSubmit, isPending, error }: CreateUserPro
     onSubmit({
       username: trimmedUsername,
       email: trimmedEmail,
+      role,
       profile: { full_name: trimmedFullName },
     });
   }
@@ -60,6 +64,19 @@ export default function CreateUser({ onSubmit, isPending, error }: CreateUserPro
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="user-role">Role</label>
+        <select
+          id="user-role"
+          required
+          value={role}
+          onChange={(e) => setRole(e.target.value as Role)}
+        >
+          {Object.values(roleEnum).map((r) => (
+            <option key={r} value={r}>{r}</option>
+          ))}
+        </select>
       </div>
       <button className={styles.submitBtn} type="submit" disabled={isPending || !username.trim() || !email.trim() || !fullName.trim()}>
         {isPending ? "Adding..." : "Add User"}

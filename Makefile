@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset
+.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset migrate migrate-up migrate-down migrate-reset
 
 reset:
 	docker compose down -v --rmi local --remove-orphans
@@ -36,6 +36,18 @@ test:
 	
 seed:
 	cd backend/fa-w && uv run python -m services.task_service.seed
+
+migrate:
+	cd backend/fa-w && uv run python -m services.task_service.migrations $(ARGS)
+
+migrate-up:
+	cd backend/fa-w && uv run python -m services.task_service.migrations --up
+
+migrate-down:
+	cd backend/fa-w && uv run python -m services.task_service.migrations --down
+
+migrate-reset:
+	cd backend/fa-w && uv run python -m services.task_service.migrations --target 0
 
 generate-api:
 	cd frontend/apps/dashboard && pnpm run generate-api

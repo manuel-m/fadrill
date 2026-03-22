@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { UserResponse } from "../../../api/generated/types/UserResponse.ts";
 import type { UserUpdate } from "../../../api/generated/types/UserUpdate.ts";
+import type { Role } from "../../../api/generated/types/Role.ts";
+import { roleEnum } from "../../../api/generated/types/Role.ts";
 import styles from "./userRow.module.css";
 
 interface UserRowProps {
@@ -14,6 +16,7 @@ export default function UserRow({ user, onUpdate, onDelete }: UserRowProps) {
   const [username, setUsername] = useState(user.username);
   const [fullName, setFullName] = useState(user.profile.full_name);
   const [email, setEmail] = useState(user.email);
+  const [role, setRole] = useState<Role>(user.role);
 
   function handleSave() {
     const trimmedUsername = username.trim();
@@ -24,6 +27,7 @@ export default function UserRow({ user, onUpdate, onDelete }: UserRowProps) {
     const updates: UserUpdate = {};
     if (trimmedUsername !== user.username) updates.username = trimmedUsername;
     if (trimmedEmail !== user.email) updates.email = trimmedEmail;
+    if (role !== user.role) updates.role = role;
     if (trimmedFullName !== user.profile.full_name) updates.profile = { full_name: trimmedFullName };
     if (Object.keys(updates).length > 0) {
       onUpdate(user.id, updates);
@@ -35,6 +39,7 @@ export default function UserRow({ user, onUpdate, onDelete }: UserRowProps) {
     setUsername(user.username);
     setFullName(user.profile.full_name);
     setEmail(user.email);
+    setRole(user.role);
     setEditing(false);
   }
 
@@ -76,6 +81,18 @@ export default function UserRow({ user, onUpdate, onDelete }: UserRowProps) {
             onChange={(e) => setEmail(e.target.value)}
           />
         </td>
+        <td>
+          <select
+            className={styles.editInput}
+            aria-label="Role"
+            value={role}
+            onChange={(e) => setRole(e.target.value as Role)}
+          >
+            {Object.values(roleEnum).map((r) => (
+              <option key={r} value={r}>{r}</option>
+            ))}
+          </select>
+        </td>
         <td className={styles.dateCell}>{dateLabel}</td>
         <td className={styles.actions}>
           <button
@@ -103,6 +120,7 @@ export default function UserRow({ user, onUpdate, onDelete }: UserRowProps) {
       <td className={styles.usernameCell}>{user.username}</td>
       <td>{user.profile.full_name}</td>
       <td>{user.email}</td>
+      <td>{user.role}</td>
       <td className={styles.dateCell}>{dateLabel}</td>
       <td className={styles.actions}>
         <button

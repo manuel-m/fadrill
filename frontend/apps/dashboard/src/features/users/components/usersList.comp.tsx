@@ -75,13 +75,14 @@ export default function UsersList() {
             <th>Username</th>
             <th>Full Name</th>
             <th>Email</th>
+            <th>Role</th>
             <th>Created</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           {data?.items?.length === 0 ? (
-            <tr><td colSpan={5} className={styles.empty}>No users yet</td></tr>
+            <tr><td colSpan={6} className={styles.empty}>No users yet</td></tr>
           ) : data?.items?.map((user) => (
             <UserRow
               key={user.id}
