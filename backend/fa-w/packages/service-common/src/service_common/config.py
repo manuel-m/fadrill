@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     database_name: str = "training"
 
     keycloak_url: str = "http://localhost:8180"
+    keycloak_internal_url: str | None = None
     keycloak_realm: str = "fadrill"
     keycloak_client_id: str = "fadrill-app"
 
@@ -17,11 +18,14 @@ class Settings(BaseSettings):
 
     @property
     def keycloak_issuer(self) -> str:
+        """Issuer as seen by the browser (used for token validation)."""
         return f"{self.keycloak_url}/realms/{self.keycloak_realm}"
 
     @property
     def keycloak_jwks_url(self) -> str:
-        return f"{self.keycloak_issuer}/protocol/openid-connect/certs"
+        """JWKS endpoint — uses internal URL if set (Docker networking)."""
+        base = self.keycloak_internal_url or self.keycloak_url
+        return f"{base}/realms/{self.keycloak_realm}/protocol/openid-connect/certs"
 
     @property
     def keycloak_authorization_url(self) -> str:

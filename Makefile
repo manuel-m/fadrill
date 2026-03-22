@@ -10,7 +10,7 @@ reset-keycloak:
 	docker compose -f docker-compose.infra.yml down keycloak -v && docker compose -f docker-compose.infra.yml up -d keycloak
 
 up:
-	docker compose -f docker-compose.infra.yml up -d
+	docker compose -f docker-compose.infra.yml up -d --wait
 	docker compose up --build -d
 
 down:
