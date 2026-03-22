@@ -5,12 +5,20 @@ from fastapi.testclient import TestClient
 from pymongo import MongoClient
 from pymongo.database import Database
 
+from service_common.auth import TokenPayload, get_current_user
 from service_common.config import get_settings
 from service_common.database import get_db
 from services.task_service import crud
 from services.task_service.main import app
 
 TEST_DB_NAME = "test_task_service"
+
+FAKE_USER = TokenPayload(
+    sub="test-user-id",
+    preferred_username="testuser",
+    email="test@example.com",
+    realm_roles=["admin"],
+)
 
 
 @pytest.fixture(scope="session")
@@ -45,6 +53,10 @@ def client(test_db: Database) -> Generator[TestClient]:
     def _override_get_db():
         return test_db
 
+    def _override_get_current_user():
+        return FAKE_USER
+
     app.dependency_overrides[get_db] = _override_get_db
+    app.dependency_overrides[get_current_user] = _override_get_current_user
     yield TestClient(app)
     app.dependency_overrides.clear()

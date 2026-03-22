@@ -9,7 +9,27 @@ class Settings(BaseSettings):
     mongodb_url: str = "mongodb://admin:secret@localhost:27017"
     database_name: str = "training"
 
+    keycloak_url: str = "http://localhost:8180"
+    keycloak_realm: str = "fadrill"
+    keycloak_client_id: str = "fadrill-app"
+
     model_config = {"env_prefix": "APP_"}
+
+    @property
+    def keycloak_issuer(self) -> str:
+        return f"{self.keycloak_url}/realms/{self.keycloak_realm}"
+
+    @property
+    def keycloak_jwks_url(self) -> str:
+        return f"{self.keycloak_issuer}/protocol/openid-connect/certs"
+
+    @property
+    def keycloak_authorization_url(self) -> str:
+        return f"{self.keycloak_issuer}/protocol/openid-connect/auth"
+
+    @property
+    def keycloak_token_url(self) -> str:
+        return f"{self.keycloak_issuer}/protocol/openid-connect/token"
 
 
 def get_settings() -> Settings:

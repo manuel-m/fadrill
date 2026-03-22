@@ -26,7 +26,15 @@ async def lifespan(_app: FastAPI):
     close_db(settings)
 
 
-app = FastAPI(lifespan=lifespan)
+settings = get_settings()
+
+app = FastAPI(
+    lifespan=lifespan,
+    swagger_ui_init_oauth={
+        "clientId": settings.keycloak_client_id,
+        "usePkceWithAuthorizationCodeGrant": True,
+    },
+)
 
 app.add_middleware(RequireJsonMiddleware)
 app.add_middleware(RequestLoggingMiddleware)
