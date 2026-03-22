@@ -1,10 +1,13 @@
 SHELL := /bin/bash
 
-.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset migrate migrate-up migrate-down migrate-reset
+.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset
 
 reset:
 	docker compose down -v --rmi local --remove-orphans
 	docker compose -f docker-compose.infra.yml down -v --rmi local --remove-orphans
+
+reset-keycloak:
+	docker compose -f docker-compose.infra.yml down keycloak -v && docker compose -f docker-compose.infra.yml up -d keycloak
 
 up:
 	docker compose -f docker-compose.infra.yml up -d
@@ -51,3 +54,4 @@ migrate-reset:
 
 generate-api:
 	cd frontend/apps/dashboard && pnpm run generate-api
+

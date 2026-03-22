@@ -90,8 +90,16 @@ def get_current_user(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> TokenPayload:
     payload = _decode_token(token, settings)
+    logger.debug("JWT payload keys: %s", list(payload.keys()))
+    sub = payload.get("sub")
+    if not sub:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Token missing 'sub' claim",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
     return TokenPayload(
-        sub=payload["sub"],
+        sub=sub,
         preferred_username=payload.get("preferred_username"),
         email=payload.get("email"),
         realm_roles=_extract_realm_roles(payload),
