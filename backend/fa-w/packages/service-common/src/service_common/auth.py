@@ -61,7 +61,8 @@ def _decode_token(token: str, settings: Settings) -> dict:
             signing_key.key,
             algorithms=["RS256"],
             issuer=settings.keycloak_issuer,
-            options={"verify_aud": False},
+            audience=settings.keycloak_client_id,
+            options={"verify_aud": True},
         )
     except jwt.ExpiredSignatureError:
         raise HTTPException(

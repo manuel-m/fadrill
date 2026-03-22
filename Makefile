@@ -1,5 +1,8 @@
 SHELL := /bin/bash
 
+include .env
+export
+
 .PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset
 
 reset:

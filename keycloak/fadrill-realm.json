@@ -18,7 +18,20 @@
       "standardFlowEnabled": true,
       "fullScopeAllowed": true,
       "redirectUris": ["http://localhost:5173/*", "http://localhost:8000/*", "http://localhost:8001/*", "http://localhost:3000/*"],
-      "webOrigins": ["http://localhost:5173", "http://localhost:8000", "http://localhost:8001", "http://localhost:3000"]
+      "webOrigins": ["http://localhost:5173", "http://localhost:8000", "http://localhost:8001", "http://localhost:3000"],
+      "protocolMappers": [
+        {
+          "name": "audience-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "fadrill-app",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
     }
   ],
   "users": [
