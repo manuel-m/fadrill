@@ -243,6 +243,135 @@ The `fadrill-app` client is configured in `keycloak/fadrill-realm.json` and impo
 
 ---
 
+### Swagger UI Integration
+
+FastAPI's built-in Swagger UI (`/docs`) is configured for OAuth2 login via Keycloak, allowing developers to authenticate and test protected endpoints directly from the browser.
+
+**Configuration** in `task_service/main.py`:
+
+```python
+app = FastAPI(
+    swagger_ui_init_oauth={
+        "clientId": settings.keycloak_client_id,
+        "usePkceWithAuthorizationCodeGrant": True,
+    },
+)
+```
+
+The OAuth2 scheme is built dynamically from the Keycloak settings, pointing Swagger UI to the correct authorization and token endpoints:
+
+- **Authorization URL**: `{keycloak_url}/realms/fadrill/protocol/openid-connect/auth`
+- **Token URL**: `{keycloak_url}/realms/fadrill/protocol/openid-connect/token`
+
+To authenticate in Swagger UI:
+
+1. Open `/docs` in the browser
+2. Click the **Authorize** button
+3. The `fadrill-app` client ID is pre-filled — click **Authorize**
+4. You are redirected to Keycloak to log in
+5. After login, Swagger UI stores the access token and includes it in all subsequent requests
+
+> **Note**: This works because `directAccessGrantsEnabled: true` on the Keycloak client, and `http://localhost:8000/*` is in the allowed redirect URIs.
+
+---
+
+### Keycloak Realm Configuration (detailed)
+
+The realm is defined in `keycloak/fadrill-realm.json` and auto-imported on first Keycloak startup.
+
+#### Realm
+
+| Setting | Value |
+|---------|-------|
+| Realm name | `fadrill` |
+| Enabled | `true` |
+
+#### Client (`fadrill-app`)
+
+| Setting | Value | Purpose |
+|---------|-------|---------|
+| `protocol` | `openid-connect` | Standard OIDC protocol |
+| `publicClient` | `true` | No client secret — suitable for browser apps |
+| `standardFlowEnabled` | `true` | Authorization Code flow (with PKCE) |
+| `directAccessGrantsEnabled` | `true` | Resource Owner Password grant for testing/Swagger |
+| `fullScopeAllowed` | `true` | All realm roles included in token |
+
+#### Redirect URIs
+
+| URI | Environment |
+|-----|-------------|
+| `http://localhost:5173/*` | Vite dev server |
+| `http://localhost:8000/*` | Backend (Swagger OAuth redirect) |
+| `http://localhost:8001/*` | Alternate backend port |
+| `http://localhost:3000/*` | Docker dashboard |
+
+#### Web Origins (CORS)
+
+Keycloak allows CORS requests from: `http://localhost:5173`, `http://localhost:8000`, `http://localhost:8001`, `http://localhost:3000`.
+
+> The backend does not configure CORS middleware itself — Keycloak's `webOrigins` setting controls which origins can make cross-origin requests to the Keycloak token and auth endpoints.
+
+#### Audience Mapper
+
+By default, Keycloak does not include the client ID in the JWT `aud` claim. The `audience-mapper` protocol mapper is added to fix this:
+
+```json
+{
+  "name": "audience-mapper",
+  "protocol": "openid-connect",
+  "protocolMapper": "oidc-audience-mapper",
+  "config": {
+    "included.client.audience": "fadrill-app",
+    "id.token.claim": "true",
+    "access.token.claim": "true",
+    "introspection.token.claim": "true"
+  }
+}
+```
+
+This ensures the backend can validate `aud == "fadrill-app"` in the JWT. Without this mapper, audience verification would reject all tokens.
+
+#### Seed User
+
+A default admin user is created for development:
+
+| Field | Value |
+|-------|-------|
+| Username | `admin` |
+| Email | `admin@fadrill.local` |
+| Password | `admin` |
+| Temporary password | `false` |
+| Role | `admin` |
+
+---
+
+### Security Considerations
+
+#### Strengths
+
+- **Asymmetric signatures (RS256)** — the backend verifies tokens using Keycloak's public key (fetched via JWKS). The private signing key never leaves Keycloak.
+- **PKCE S256** — prevents authorization code interception attacks. Both the frontend (`pkceMethod: "S256"`) and Swagger UI (`usePkceWithAuthorizationCodeGrant: true`) use PKCE.
+- **Audience verification** — tokens are validated against `fadrill-app`, ensuring tokens issued for other clients on the same Keycloak realm are rejected.
+- **Automatic token refresh** — `keycloak.onTokenExpired` triggers a silent refresh via the refresh token, with a fallback to full re-authentication if the refresh token has also expired.
+- **No application-stored passwords** — all credential management is delegated to Keycloak.
+- **Role-based endpoint protection** — `RequireRoles` enforces authorization at the route handler level.
+
+#### Things to be aware of
+
+- **Token storage**: keycloak-js stores tokens in browser memory (sessionStorage by default). This is the standard approach for public OIDC clients but means tokens are accessible to JavaScript running on the page.
+- **Seed credentials**: the dev realm ships with `admin/admin` credentials. These should not be used in production — either rotate them or use a separate realm export.
+- **No HTTPS in dev**: the local Docker setup runs over plain HTTP. In production, all traffic (especially Keycloak redirects and API calls carrying Bearer tokens) must use HTTPS.
+- **`directAccessGrantsEnabled`**: the Resource Owner Password grant is enabled for Swagger testing convenience. Consider disabling it in production as it bypasses the browser-based PKCE flow.
+- **No security headers at proxy level**: the Nginx config does not set headers like `Content-Security-Policy`, `X-Frame-Options`, or `X-Content-Type-Options`. Consider adding them for production deployments.
+
+#### Past issues
+
+| Issue | Commit | Impact |
+|-------|--------|--------|
+| JWT audience verification disabled (`verify_aud: False`) | `a18587f` | Any JWT from the Keycloak instance was accepted, even if issued for a different client. Fixed by enabling `verify_aud: True` and adding the audience mapper. |
+
+---
+
 ### Key Files Reference
 
 | File | Purpose |
