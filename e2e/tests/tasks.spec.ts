@@ -1,7 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { getAccessToken } from "../lib/token-helper";
-
-const API_BASE = process.env.API_BASE ?? "http://localhost:8002";
+import { API_BASE } from "../playwright.config";
 
 test.describe("Tasks list", () => {
   test("displays tasks after login", async ({ page }) => {

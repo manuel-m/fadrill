@@ -1,5 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const KEYCLOAK_URL = "http://localhost:8181";
+const API_BASE = "http://localhost:8002";
+const BASE_URL = "http://localhost:5174";
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
@@ -11,7 +15,7 @@ export default defineConfig({
   globalSetup: "./global-setup.ts",
 
   use: {
-    baseURL: process.env.BASE_URL ?? "http://localhost:5174",
+    baseURL: BASE_URL,
     trace: "on-first-retry",
   },
 
@@ -44,3 +48,5 @@ export default defineConfig({
     },
   ],
 });
+
+export { KEYCLOAK_URL, API_BASE, BASE_URL };

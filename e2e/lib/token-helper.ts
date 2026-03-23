@@ -1,4 +1,5 @@
-const KEYCLOAK_URL = process.env.KEYCLOAK_URL ?? "http://localhost:8181";
+import { KEYCLOAK_URL } from "../playwright.config";
+
 const REALM = "fadrill";
 const CLIENT_ID = "fadrill-app";
 

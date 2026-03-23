@@ -1,6 +1,5 @@
-import { test as setup, expect } from "@playwright/test";
-
-const KEYCLOAK_URL = process.env.KEYCLOAK_URL ?? "http://localhost:8181";
+import { test as setup } from "@playwright/test";
+import { KEYCLOAK_URL, BASE_URL } from "../playwright.config";
 
 const users = [
   { username: "admin", password: "admin", file: ".auth/admin.json" },
@@ -18,11 +17,13 @@ const users = [
 
 for (const user of users) {
   setup(`authenticate as ${user.username}`, async ({ page }) => {
+    setup.setTimeout(60_000);
+
     // Navigate to the app — keycloak-js redirects to Keycloak login
     await page.goto("/");
 
-    // Wait for Keycloak login form
-    await page.waitForURL(new RegExp(`${KEYCLOAK_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*`));
+    // Wait for Keycloak login form to appear
+    await page.waitForSelector("#username", { timeout: 30_000 });
 
     // Fill Keycloak login form
     await page.fill("#username", user.username);
@@ -30,7 +31,10 @@ for (const user of users) {
     await page.click("#kc-login");
 
     // Wait for redirect back to the app
-    await page.waitForURL(/.*localhost:5174.*/);
+    await page.waitForURL(
+      new RegExp(`${BASE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*`),
+      { timeout: 30_000 },
+    );
 
     // Wait for the app to finish initializing
     await page.waitForLoadState("networkidle");

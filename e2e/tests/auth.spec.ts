@@ -1,9 +1,8 @@
 import { test, expect } from "@playwright/test";
 import { getAccessToken } from "../lib/token-helper";
+import { API_BASE } from "../playwright.config";
 
 test.describe("Role-based access", () => {
-  const API_BASE = process.env.API_BASE ?? "http://localhost:8002";
-
   test("admin can delete a task via API", async ({ request }) => {
     const token = await getAccessToken("admin", "admin");
 
@@ -43,7 +42,6 @@ test.describe("Role-based access", () => {
   });
 
   test("multiple users can authenticate via Direct Access Grants", async () => {
-    // Verify we can get tokens for several test users
     const users = [
       { username: "test_admin_001", password: "Test1234!" },
       { username: "test_operator_010", password: "Test1234!" },
@@ -53,7 +51,7 @@ test.describe("Role-based access", () => {
     for (const user of users) {
       const token = await getAccessToken(user.username, user.password);
       expect(token).toBeTruthy();
-      expect(token.split(".")).toHaveLength(3); // valid JWT format
+      expect(token.split(".")).toHaveLength(3);
     }
   });
 });

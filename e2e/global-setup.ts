@@ -12,7 +12,7 @@ export default async function globalSetup() {
   const backendDir = path.join(__dirname, "..", "backend", "fa-w");
   const seedScript = path.join(__dirname, "seed_mongo_tasks.py");
   console.log("Seeding MongoDB test database...");
-  execSync(`uv run python ${seedScript}`, {
+  execSync(`uv run --with pymongo python ${seedScript}`, {
     cwd: backendDir,
     stdio: "inherit",
   });
