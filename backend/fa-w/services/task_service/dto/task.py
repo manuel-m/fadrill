@@ -9,6 +9,7 @@ class TaskCreate(BaseModel):
     title: Title
     description: str | None = None
     priority: Priority = 1
+    assigned_to: str | None = None
 
 
 class TaskUpdate(BaseModel):
@@ -21,4 +22,5 @@ class TaskResponse(BaseModel):
     description: str | None
     priority: Priority
     completed: bool
+    assigned_to: str | None = None
     created_at: datetime | None = None

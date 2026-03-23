@@ -3,7 +3,7 @@ SHELL := /bin/bash
 include .env
 export
 
-.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset
+.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset e2e-setup e2e-up e2e-down e2e-frontend e2e e2e-ui
 
 reset:
 	docker compose down -v --rmi local --remove-orphans
@@ -57,4 +57,22 @@ migrate-reset:
 
 generate-api:
 	cd frontend/apps/dashboard && pnpm run generate-api
+
+e2e-setup:
+	cd e2e && pnpm install && pnpm exec playwright install chromium
+
+e2e-up:
+	docker compose -f docker-compose.e2e.yml up --build -d --wait
+
+e2e-down:
+	docker compose -f docker-compose.e2e.yml down
+
+e2e-frontend:
+	cd frontend/apps/dashboard && VITE_KEYCLOAK_URL=http://localhost:8181 pnpm dev --port 5174
+
+e2e:
+	cd e2e && pnpm test
+
+e2e-ui:
+	cd e2e && pnpm test -- --ui
 

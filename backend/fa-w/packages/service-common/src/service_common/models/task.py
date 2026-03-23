@@ -14,6 +14,7 @@ class TaskPublic(BaseModel):
     description: Annotated[str, Field(max_length=2000)] | None = None
     priority: Priority = 1
     completed: bool = False
+    assigned_to: str | None = None
     created_at: CreatedAt
 
 

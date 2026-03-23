@@ -38,6 +38,8 @@ def task_post(
     _user: CurrentUser,
     db: Database = Depends(get_db),
 ):
+    if task_in.assigned_to is None:
+        task_in = task_in.model_copy(update={"assigned_to": _user.sub})
     return crud.task_add(db, task_in=task_in)
 
 

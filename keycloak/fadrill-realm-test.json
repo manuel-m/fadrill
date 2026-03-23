@@ -1,0 +1,1779 @@
+{
+  "realm": "fadrill",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Administrator"
+      },
+      {
+        "name": "operator",
+        "description": "Operator"
+      },
+      {
+        "name": "supervisor",
+        "description": "Supervisor"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "fadrill-app",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "fullScopeAllowed": true,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:5174/*",
+        "http://localhost:8000/*",
+        "http://localhost:8001/*",
+        "http://localhost:8002/*",
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173",
+        "http://localhost:5174",
+        "http://localhost:8000",
+        "http://localhost:8001",
+        "http://localhost:8002",
+        "http://localhost:3000"
+      ],
+      "protocolMappers": [
+        {
+          "name": "audience-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "fadrill-app",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "User",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_001",
+      "email": "test_admin_001@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 001",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_002",
+      "email": "test_admin_002@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 002",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_003",
+      "email": "test_admin_003@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 003",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_004",
+      "email": "test_admin_004@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 004",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_005",
+      "email": "test_admin_005@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 005",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_006",
+      "email": "test_admin_006@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 006",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_007",
+      "email": "test_admin_007@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 007",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_008",
+      "email": "test_admin_008@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 008",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_009",
+      "email": "test_admin_009@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 009",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_admin_010",
+      "email": "test_admin_010@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Admin 010",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "test_operator_001",
+      "email": "test_operator_001@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 001",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_002",
+      "email": "test_operator_002@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 002",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_003",
+      "email": "test_operator_003@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 003",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_004",
+      "email": "test_operator_004@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 004",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_005",
+      "email": "test_operator_005@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 005",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_006",
+      "email": "test_operator_006@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 006",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_007",
+      "email": "test_operator_007@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 007",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_008",
+      "email": "test_operator_008@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 008",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_009",
+      "email": "test_operator_009@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 009",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_010",
+      "email": "test_operator_010@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 010",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_011",
+      "email": "test_operator_011@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 011",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_012",
+      "email": "test_operator_012@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 012",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_013",
+      "email": "test_operator_013@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 013",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_014",
+      "email": "test_operator_014@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 014",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_015",
+      "email": "test_operator_015@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 015",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_016",
+      "email": "test_operator_016@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 016",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_017",
+      "email": "test_operator_017@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 017",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_018",
+      "email": "test_operator_018@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 018",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_019",
+      "email": "test_operator_019@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 019",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_020",
+      "email": "test_operator_020@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 020",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_021",
+      "email": "test_operator_021@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 021",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_022",
+      "email": "test_operator_022@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 022",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_023",
+      "email": "test_operator_023@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 023",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_024",
+      "email": "test_operator_024@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 024",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_025",
+      "email": "test_operator_025@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 025",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_026",
+      "email": "test_operator_026@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 026",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_027",
+      "email": "test_operator_027@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 027",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_028",
+      "email": "test_operator_028@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 028",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_029",
+      "email": "test_operator_029@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 029",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_030",
+      "email": "test_operator_030@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 030",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_031",
+      "email": "test_operator_031@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 031",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_032",
+      "email": "test_operator_032@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 032",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_033",
+      "email": "test_operator_033@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 033",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_034",
+      "email": "test_operator_034@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 034",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_035",
+      "email": "test_operator_035@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 035",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_036",
+      "email": "test_operator_036@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 036",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_037",
+      "email": "test_operator_037@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 037",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_038",
+      "email": "test_operator_038@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 038",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_039",
+      "email": "test_operator_039@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 039",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_040",
+      "email": "test_operator_040@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 040",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_041",
+      "email": "test_operator_041@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 041",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_042",
+      "email": "test_operator_042@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 042",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_043",
+      "email": "test_operator_043@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 043",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_044",
+      "email": "test_operator_044@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 044",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_operator_045",
+      "email": "test_operator_045@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Operator",
+      "lastName": "Operator 045",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "operator"
+      ]
+    },
+    {
+      "username": "test_supervisor_001",
+      "email": "test_supervisor_001@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 001",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_002",
+      "email": "test_supervisor_002@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 002",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_003",
+      "email": "test_supervisor_003@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 003",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_004",
+      "email": "test_supervisor_004@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 004",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_005",
+      "email": "test_supervisor_005@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 005",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_006",
+      "email": "test_supervisor_006@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 006",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_007",
+      "email": "test_supervisor_007@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 007",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_008",
+      "email": "test_supervisor_008@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 008",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_009",
+      "email": "test_supervisor_009@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 009",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_010",
+      "email": "test_supervisor_010@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 010",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_011",
+      "email": "test_supervisor_011@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 011",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_012",
+      "email": "test_supervisor_012@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 012",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_013",
+      "email": "test_supervisor_013@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 013",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_014",
+      "email": "test_supervisor_014@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 014",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_015",
+      "email": "test_supervisor_015@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 015",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_016",
+      "email": "test_supervisor_016@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 016",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_017",
+      "email": "test_supervisor_017@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 017",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_018",
+      "email": "test_supervisor_018@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 018",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_019",
+      "email": "test_supervisor_019@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 019",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_020",
+      "email": "test_supervisor_020@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 020",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_021",
+      "email": "test_supervisor_021@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 021",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_022",
+      "email": "test_supervisor_022@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 022",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_023",
+      "email": "test_supervisor_023@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 023",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_024",
+      "email": "test_supervisor_024@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 024",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_025",
+      "email": "test_supervisor_025@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 025",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_026",
+      "email": "test_supervisor_026@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 026",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_027",
+      "email": "test_supervisor_027@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 027",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_028",
+      "email": "test_supervisor_028@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 028",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_029",
+      "email": "test_supervisor_029@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 029",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_030",
+      "email": "test_supervisor_030@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 030",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_031",
+      "email": "test_supervisor_031@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 031",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_032",
+      "email": "test_supervisor_032@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 032",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_033",
+      "email": "test_supervisor_033@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 033",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_034",
+      "email": "test_supervisor_034@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 034",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_035",
+      "email": "test_supervisor_035@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 035",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_036",
+      "email": "test_supervisor_036@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 036",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_037",
+      "email": "test_supervisor_037@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 037",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_038",
+      "email": "test_supervisor_038@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 038",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_039",
+      "email": "test_supervisor_039@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 039",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_040",
+      "email": "test_supervisor_040@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 040",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_041",
+      "email": "test_supervisor_041@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 041",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_042",
+      "email": "test_supervisor_042@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 042",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_043",
+      "email": "test_supervisor_043@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 043",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_044",
+      "email": "test_supervisor_044@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 044",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    },
+    {
+      "username": "test_supervisor_045",
+      "email": "test_supervisor_045@test.fadrill.local",
+      "enabled": true,
+      "firstName": "Supervisor",
+      "lastName": "Supervisor 045",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Test1234!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "supervisor"
+      ]
+    }
+  ]
+}

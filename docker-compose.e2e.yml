@@ -1,0 +1,52 @@
+
+services:
+
+  keycloak-test:
+    image: quay.io/keycloak/keycloak:26.1
+    container_name: keycloak-test
+    command: start-dev --import-realm
+    ports:
+      - "8181:8080"
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_HEALTH_ENABLED: "true"
+    volumes:
+      - ./keycloak/fadrill-realm-test.json:/opt/keycloak/data/import/fadrill-realm.json:ro
+    healthcheck:
+      test: ["CMD-SHELL", "exec 3<>/dev/tcp/localhost/9000 && echo -e 'GET /health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n' >&3 && cat <&3 | grep -q '200 OK'"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      - fadrill
+
+  task-service-test:
+    build:
+      context: ./backend/fa-w
+      dockerfile: services/task_service/Dockerfile
+    container_name: task-service-test
+    ports:
+      - "8002:8000"
+    environment:
+      APP_MONGODB_URL: mongodb://${MONGO_USER:-admin}:${MONGO_PASSWORD:-secret}@mongodb:27017/?authSource=admin
+      APP_DATABASE_NAME: training_test
+      APP_KEYCLOAK_URL: http://localhost:8181
+      APP_KEYCLOAK_INTERNAL_URL: http://keycloak-test:8080
+      APP_KEYCLOAK_REALM: fadrill
+    depends_on:
+      keycloak-test:
+        condition: service_healthy
+    healthcheck:
+      test: python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - fadrill
+
+networks:
+  fadrill:
+    external: true
