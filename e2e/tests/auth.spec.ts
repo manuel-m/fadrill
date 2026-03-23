@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../lib/fixtures";
 import { getAccessToken } from "../lib/token-helper";
 import { API_BASE } from "../playwright.config";
 

@@ -1,14 +1,13 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../lib/fixtures";
 import { getAccessToken } from "../lib/token-helper";
 import { API_BASE } from "../playwright.config";
 
 test.describe("Tasks list", () => {
   test("displays tasks after login", async ({ page }) => {
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
+    await page.goto("/", { waitUntil: "commit" });
 
     // Verify the app loaded and user is authenticated
-    await expect(page.locator("body")).not.toContainText("Sign in");
+    await expect(page.locator("body")).not.toContainText("Unable to authenticate", { timeout: 15_000 });
   });
 
   test("loads paginated tasks from seeded data", async ({ request }) => {

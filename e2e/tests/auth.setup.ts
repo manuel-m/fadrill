@@ -1,5 +1,27 @@
 import { test as setup } from "@playwright/test";
+import { writeFileSync } from "fs";
 import { KEYCLOAK_URL, BASE_URL } from "../playwright.config";
+
+const REALM = "fadrill";
+const CLIENT_ID = "fadrill-app";
+
+async function getTokens(username: string, password: string) {
+  const res = await fetch(
+    `${KEYCLOAK_URL}/realms/${REALM}/protocol/openid-connect/token`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        grant_type: "password",
+        client_id: CLIENT_ID,
+        username,
+        password,
+      }),
+    },
+  );
+  if (!res.ok) throw new Error(`Token request failed for ${username}: ${res.status}`);
+  return res.json();
+}
 
 const users = [
   { username: "admin", password: "admin", file: ".auth/admin.json" },
@@ -16,30 +38,24 @@ const users = [
 ];
 
 for (const user of users) {
-  setup(`authenticate as ${user.username}`, async ({ page }) => {
-    setup.setTimeout(60_000);
+  setup(`authenticate as ${user.username}`, async () => {
+    const tokens = await getTokens(user.username, user.password);
 
-    // Navigate to the app — keycloak-js redirects to Keycloak login
-    await page.goto("/");
+    // Write storageState with tokens in localStorage — no browser needed
+    const state = {
+      cookies: [],
+      origins: [
+        {
+          origin: BASE_URL,
+          localStorage: [
+            { name: "e2e_access_token", value: tokens.access_token },
+            { name: "e2e_refresh_token", value: tokens.refresh_token },
+            { name: "e2e_expires_in", value: String(tokens.expires_in) },
+          ],
+        },
+      ],
+    };
 
-    // Wait for Keycloak login form to appear
-    await page.waitForSelector("#username", { timeout: 30_000 });
-
-    // Fill Keycloak login form
-    await page.fill("#username", user.username);
-    await page.fill("#password", user.password);
-    await page.click("#kc-login");
-
-    // Wait for redirect back to the app
-    await page.waitForURL(
-      new RegExp(`${BASE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}.*`),
-      { timeout: 30_000 },
-    );
-
-    // Wait for the app to finish initializing
-    await page.waitForLoadState("networkidle");
-
-    // Save storage state (captures Keycloak session cookies)
-    await page.context().storageState({ path: user.file });
+    writeFileSync(user.file, JSON.stringify(state));
   });
 }
