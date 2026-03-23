@@ -3,7 +3,7 @@ SHELL := /bin/bash
 include .env
 export
 
-.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset e2e-setup e2e-up e2e-down e2e-frontend e2e e2e-ui
+.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset e2e-setup e2e-up e2e-down e2e-frontend e2e e2e-ui e2e-docker
 
 reset:
 	docker compose down -v --rmi local --remove-orphans
@@ -75,4 +75,7 @@ e2e:
 
 e2e-ui:
 	cd e2e && pnpm test -- --ui
+
+e2e-docker:
+	docker compose -f docker-compose.e2e.yml up --build --exit-code-from playwright playwright
 

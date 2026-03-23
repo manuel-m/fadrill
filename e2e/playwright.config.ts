@@ -1,8 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const KEYCLOAK_URL = "http://localhost:8181";
-const API_BASE = "http://localhost:8002";
-const BASE_URL = "http://localhost:5174";
+const KEYCLOAK_URL = process.env.KEYCLOAK_URL ?? "http://localhost:8181";
+const API_BASE = process.env.API_BASE ?? "http://localhost:8002";
+const BASE_URL = process.env.BASE_URL ?? "http://localhost:5174";
 
 export default defineConfig({
   testDir: "./tests",
