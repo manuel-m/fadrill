@@ -8,10 +8,12 @@ export default async function globalSetup() {
     fs.mkdirSync(authDir, { recursive: true });
   }
 
-  // Seed MongoDB with test users and tasks
+  // Seed MongoDB with test users and tasks (run via uv to get pymongo)
+  const backendDir = path.join(__dirname, "..", "backend", "fa-w");
+  const seedScript = path.join(__dirname, "seed_mongo_tasks.py");
   console.log("Seeding MongoDB test database...");
-  execSync("python3 seed_mongo_tasks.py", {
-    cwd: __dirname,
+  execSync(`uv run python ${seedScript}`, {
+    cwd: backendDir,
     stdio: "inherit",
   });
 }

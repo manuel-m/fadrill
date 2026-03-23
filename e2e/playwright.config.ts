@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: "html",
 
-  globalSetup: require.resolve("./global-setup"),
+  globalSetup: "./global-setup.ts",
 
   use: {
     baseURL: process.env.BASE_URL ?? "http://localhost:5174",
