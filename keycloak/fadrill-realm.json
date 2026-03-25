@@ -44,7 +44,7 @@
       "credentials": [
         {
           "type": "password",
-          "value": "admin",
+          "value": "fadrill-grafana-2026",
           "temporary": false
         }
       ],

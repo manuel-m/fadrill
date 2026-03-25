@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     keycloak
-      .init({ onLoad: "login-required", pkceMethod: "S256" })
+      .init({ onLoad: "login-required", pkceMethod: "S256", checkLoginIframe: false })
       .then((auth) => {
         syncToken();
         setAuthenticated(auth);
