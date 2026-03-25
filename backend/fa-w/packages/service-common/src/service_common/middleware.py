@@ -6,7 +6,7 @@ from starlette.requests import Request
 from starlette.responses import Response
 from starlette.types import ASGIApp, Receive, Scope, Send
 
-from .context import request_id_var
+from .context import request_id_var, session_id_var, user_id_var, username_var
 
 logger = logging.getLogger(__name__)
 
@@ -71,10 +71,16 @@ class RequestLoggingMiddleware:
                     message["headers"] = headers
                 await send(message)
 
+            request = Request(scope)
             await self.app(scope, receive, send_wrapper)
 
+            # Read user info from request.state (set by get_current_user)
+            # and propagate to context vars so the JSON formatter picks them up.
+            session_id_var.set(getattr(request.state, "session_id", "anonymous"))
+            user_id_var.set(getattr(request.state, "user_id", "anonymous"))
+            username_var.set(getattr(request.state, "username", "anonymous"))
+
             duration_ms = round((time.perf_counter() - start) * 1000, 1)
-            request = Request(scope)
             logger.info(
                 "%s %s %d",
                 request.method,

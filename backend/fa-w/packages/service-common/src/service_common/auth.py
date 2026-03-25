@@ -4,12 +4,11 @@ import logging
 from typing import Annotated
 
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import OAuth2AuthorizationCodeBearer
 from pydantic import BaseModel
 
 from .config import Settings, get_settings
-from .context import session_id_var, user_id_var, username_var
 
 logger = logging.getLogger(__name__)
 
@@ -88,6 +87,7 @@ def _extract_realm_roles(payload: dict) -> list[str]:
 
 
 def get_current_user(
+    request: Request,
     token: Annotated[str, Depends(_build_oauth2_scheme())],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> TokenPayload:
@@ -100,9 +100,9 @@ def get_current_user(
             detail="Token missing 'sub' claim",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    session_id_var.set(payload.get("sid", "anonymous"))
-    user_id_var.set(sub)
-    username_var.set(payload.get("preferred_username", sub))
+    request.state.session_id = payload.get("sid", "anonymous")
+    request.state.user_id = sub
+    request.state.username = payload.get("preferred_username", sub)
 
     return TokenPayload(
         sub=sub,
