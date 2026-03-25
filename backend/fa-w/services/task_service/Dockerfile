@@ -18,4 +18,5 @@ ARG PORT=8000
 ENV PORT=${PORT}
 EXPOSE ${PORT}
 
-CMD uv run fastapi run services/task_service/main.py --proxy-headers --port $PORT
+CMD [".venv/bin/python", "-m", "services.task_service.main"]
+# CMD uv run fastapi run services/task_service/main.py --proxy-headers --port $PORT
