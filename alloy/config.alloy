@@ -1,0 +1,59 @@
+// Discover Docker containers on the fadrill network
+discovery.docker "containers" {
+  host = "unix:///var/run/docker.sock"
+}
+
+// Relabel to extract container name as "service" label
+discovery.relabel "docker" {
+  targets = discovery.docker.containers.targets
+
+  rule {
+    source_labels = ["__meta_docker_container_name"]
+    regex         = "/(.*)"
+    target_label  = "service"
+  }
+}
+
+// Collect logs from discovered containers
+loki.source.docker "containers" {
+  host    = "unix:///var/run/docker.sock"
+  targets = discovery.relabel.docker.output
+
+  forward_to = [loki.process.json_logs.receiver]
+}
+
+// Parse JSON log lines and extract structured fields
+loki.process "json_logs" {
+  stage.json {
+    expressions = {
+      level      = "level",
+      logger     = "logger",
+      request_id = "request_id",
+      session_id = "session_id",
+      user_id    = "user_id",
+      username   = "username",
+      method     = "method",
+      path       = "path",
+      status_code = "status_code",
+    }
+  }
+
+  stage.labels {
+    values = {
+      level      = "",
+      request_id = "",
+      session_id = "",
+      user_id    = "",
+      username   = "",
+    }
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+// Ship logs to Loki
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

@@ -9,6 +9,7 @@ from fastapi.security import OAuth2AuthorizationCodeBearer
 from pydantic import BaseModel
 
 from .config import Settings, get_settings
+from .context import session_id_var, user_id_var, username_var
 
 logger = logging.getLogger(__name__)
 
@@ -99,6 +100,10 @@ def get_current_user(
             detail="Token missing 'sub' claim",
             headers={"WWW-Authenticate": "Bearer"},
         )
+    session_id_var.set(payload.get("sid", "anonymous"))
+    user_id_var.set(sub)
+    username_var.set(payload.get("preferred_username", sub))
+
     return TokenPayload(
         sub=sub,
         preferred_username=payload.get("preferred_username"),

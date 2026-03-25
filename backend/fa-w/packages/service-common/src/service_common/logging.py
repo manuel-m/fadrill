@@ -3,6 +3,8 @@ import logging
 import sys
 from datetime import datetime, timezone
 
+from .context import request_id_var, session_id_var, user_id_var, username_var
+
 
 class JSONFormatter(logging.Formatter):
     """Structured JSON log formatter compatible with Loki/Grafana."""
@@ -13,6 +15,10 @@ class JSONFormatter(logging.Formatter):
             "level": record.levelname.lower(),
             "logger": record.name,
             "message": record.getMessage(),
+            "request_id": request_id_var.get(None) or "unknown",
+            "session_id": session_id_var.get("anonymous"),
+            "user_id": user_id_var.get("anonymous"),
+            "username": username_var.get("anonymous"),
         }
         if record.exc_info and record.exc_info[0] is not None:
             log["exception"] = self.formatException(record.exc_info)

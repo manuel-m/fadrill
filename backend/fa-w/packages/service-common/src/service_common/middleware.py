@@ -1,9 +1,12 @@
 import logging
 import time
+import uuid
 
 from starlette.requests import Request
 from starlette.responses import Response
 from starlette.types import ASGIApp, Receive, Scope, Send
+
+from .context import request_id_var
 
 logger = logging.getLogger(__name__)
 
@@ -43,7 +46,7 @@ class RequireJsonMiddleware:
 
 
 class RequestLoggingMiddleware:
-    """Log every request with method, path, status code, and duration."""
+    """Log every request with method, path, status code, duration, and request_id."""
 
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
@@ -53,31 +56,39 @@ class RequestLoggingMiddleware:
             await self.app(scope, receive, send)
             return
 
-        start = time.perf_counter()
-        status_code = 0
+        rid = uuid.uuid4().hex
+        token = request_id_var.set(rid)
+        try:
+            start = time.perf_counter()
+            status_code = 0
 
-        async def send_wrapper(message):
-            nonlocal status_code
-            if message["type"] == "http.response.start":
-                status_code = message["status"]
-            await send(message)
+            async def send_wrapper(message):
+                nonlocal status_code
+                if message["type"] == "http.response.start":
+                    status_code = message["status"]
+                    headers = list(message.get("headers", []))
+                    headers.append((b"x-request-id", rid.encode()))
+                    message["headers"] = headers
+                await send(message)
 
-        await self.app(scope, receive, send_wrapper)
+            await self.app(scope, receive, send_wrapper)
 
-        duration_ms = round((time.perf_counter() - start) * 1000, 1)
-        request = Request(scope)
-        logger.info(
-            "%s %s %d",
-            request.method,
-            request.url.path,
-            status_code,
-            extra={
-                "method": request.method,
-                "path": request.url.path,
-                "status_code": status_code,
-                "duration_ms": duration_ms,
-            },
-        )
+            duration_ms = round((time.perf_counter() - start) * 1000, 1)
+            request = Request(scope)
+            logger.info(
+                "%s %s %d",
+                request.method,
+                request.url.path,
+                status_code,
+                extra={
+                    "method": request.method,
+                    "path": request.url.path,
+                    "status_code": status_code,
+                    "duration_ms": duration_ms,
+                },
+            )
+        finally:
+            request_id_var.reset(token)
 
 
 def _has_body(request: Request) -> bool:
