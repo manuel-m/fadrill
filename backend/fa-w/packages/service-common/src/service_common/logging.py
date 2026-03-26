@@ -14,9 +14,15 @@ class _ContextFilter(logging.Filter):
 
     def filter(self, record: logging.LogRecord) -> bool:
         record.request_id = request_id_var.get(None) or "unknown"
-        record.session_id = session_id_var.get("anonymous")
-        record.user_id = user_id_var.get("anonymous")
-        record.username = username_var.get("anonymous")
+        session_id = session_id_var.get("anonymous")
+        user_id = user_id_var.get("anonymous")
+        username = username_var.get("anonymous")
+        if session_id != "anonymous":
+            record.session_id = session_id
+        if user_id != "anonymous":
+            record.user_id = user_id
+        if username != "anonymous":
+            record.username = username
         return True
 
 
@@ -29,16 +35,13 @@ LOG_CONFIG = {
     "formatters": {
         "json": {
             "()": "pythonjsonlogger.json.JsonFormatter",
-            "fmt": "%(levelname)s %(name)s %(message)s %(request_id)s %(session_id)s %(user_id)s %(username)s",
+            "fmt": "%(levelname)s %(name)s %(message)s %(request_id)s",
             "rename_fields": {
                 "levelname": "level",
                 "name": "logger",
             },
             "defaults": {
                 "request_id": "unknown",
-                "session_id": "anonymous",
-                "user_id": "anonymous",
-                "username": "anonymous",
             },
             "reserved_attrs": _RESERVED,
             "timestamp": True,
