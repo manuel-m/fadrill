@@ -68,8 +68,8 @@
         "allValue": ".*",
         "allowCustomValue": false,
         "current": {
-          "text": "anonymous",
-          "value": "anonymous"
+          "text": "All",
+          "value": "$__all"
         },
         "definition": "",
         "description": "",
@@ -91,8 +91,8 @@
         "allValue": ".*",
         "allowCustomValue": false,
         "current": {
-          "text": "INFO",
-          "value": "INFO"
+          "text": "All",
+          "value": "$__all"
         },
         "definition": "",
         "description": "",
