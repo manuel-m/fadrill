@@ -123,6 +123,7 @@ The `| json` pipeline stage tells Grafana to parse the JSON body of each log lin
 ```logql
 # All non-anonymous user actions
 {service="task-service"} | json | session_id != "anonymous"
+{service_name="task-service",user_id!="anonymous"}
 
 # Only PATCH/POST/DELETE actions (writes, not reads)
 {service="task-service"} | json | session_id != "anonymous" | method!="GET"
@@ -178,6 +179,7 @@ LogQL has two parts: the **stream selector** (labels in `{}`) and the **pipeline
 
 ```logql
 {service="task-service"}                    # exact match
+
 {service=~"fadrill.*"}                         # regex match
 {username!="anonymous"}                        # not equal
 {username=~"alice|bob"}                        # match multiple values

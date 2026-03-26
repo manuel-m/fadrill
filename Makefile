@@ -3,7 +3,36 @@ SHELL := /bin/bash
 include .env
 export
 
-.PHONY: setup setup-backend  clean dev-backend dev-frontend test  mongosh seed generate-api up down reset reset-keycloak migrate migrate-up migrate-down migrate-reset e2e-setup e2e-up e2e-down e2e-frontend e2e e2e-ui e2e-docker
+.PHONY: \
+session-dev \
+setup \
+setup-backend \
+clean \
+dev-backend \
+dev-frontend \
+test \
+mongosh \
+seed \
+generate-api \
+up \
+down \
+reset \
+reset-keycloak \
+migrate \
+migrate-up \
+migrate-down \
+migrate-reset \
+e2e-setup \
+e2e-up \
+e2e-down \
+e2e-frontend \
+e2e \
+e2e-ui \
+e2e-docker
+
+session-dev:
+	script -f -q dev-session.log
+
 
 reset:
 	docker compose down -v --rmi local --remove-orphans
